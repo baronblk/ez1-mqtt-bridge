@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-27
+
+Security maintenance release. No functional changes.
+
+### Security
+
+- Refreshed `uv.lock` to pull patched versions of vulnerable transitive
+  dependencies (`aiohttp`, `yarl`, `frozenlist`, `multidict`, `anyio`,
+  `certifi`, `idna`, `pydantic-settings`). `pip-audit` is clean.
+- The runtime image now applies Debian security updates
+  (`apt-get upgrade`) on top of `python:3.12-slim`, clearing the
+  critical and high findings Trivy reported for the 0.1.3 image.
+
 ## [0.1.3] - 2026-09-01
 
 Startup-resilience release. Field finding from the homelab deployment:
@@ -228,7 +241,8 @@ Initial release of the ez1-mqtt-bridge service.
 - README with feature list, badges, configuration table, and CLI
   reference.
 
-[Unreleased]: https://github.com/baronblk/ez1-mqtt-bridge/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/baronblk/ez1-mqtt-bridge/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/baronblk/ez1-mqtt-bridge/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/baronblk/ez1-mqtt-bridge/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/baronblk/ez1-mqtt-bridge/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/baronblk/ez1-mqtt-bridge/compare/v0.1.0...v0.1.1
