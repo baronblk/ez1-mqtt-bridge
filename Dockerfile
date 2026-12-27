@@ -66,7 +66,12 @@ FROM ${PYTHON_IMAGE} AS runtime
 # Non-root user (UID/GID 65532 mirrors the distroless-nonroot convention so
 # bind-mounted volumes are interchangeable if we move to a distroless base
 # in Phase 10).
-RUN groupadd --gid 65532 nonroot && \
+# Apply pending Debian security updates on top of the slim base (the base
+# tag is rebuilt upstream only periodically).
+RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/* && \
+    groupadd --gid 65532 nonroot && \
     useradd --uid 65532 --gid 65532 --no-create-home --shell /usr/sbin/nologin nonroot
 
 WORKDIR /app
